@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Cuánta plata perdés por los turnos vacíos?</title><meta name="description" content="Poné tres números de tu negocio y mirá la cuenta.">
+<meta property="og:type" content="website"><meta property="og:title" content="¿Cuánta plata perdés por los turnos vacíos?"><meta property="og:description" content="Poné tres números de tu negocio y mirá la cuenta."><meta property="og:url" content="https://agendate.github.io/agendate-reels/calculadora/"><meta property="og:image" content="https://agendate.github.io/agendate-reels/calculadora/tapa.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,"><style>
+@font-face{font-family:Letra;src:url(roboto-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--fondo:#101828;--texto:#fff;--suave:#d0d5dd;--tenue:#98a2b3;--campo:#1d2739;--borde:#475467;--marca:#5fb0f0;--sobre:#101828;--boton:#fff;--sobreboton:#101828}
+body{font-family:Letra,system-ui,sans-serif;background:var(--fondo);color:var(--texto);min-height:100vh;line-height:1.4;-webkit-text-size-adjust:100%}
+main{width:100%;max-width:1040px;margin:0 auto;padding:22px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.marca{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:750;letter-spacing:-.04em}.marca img{height:46px;width:auto;display:block}
+h1{font-size:clamp(31px,8.4vw,52px);line-height:1.08;letter-spacing:-.035em;font-weight:750;text-wrap:balance}
+.ba{margin-top:12px;font-size:17px;color:var(--suave)}
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}label{display:block;font-size:17px;font-weight:600}
+.campo{margin-top:8px;display:flex;align-items:center;height:60px;border-radius:16px;background:var(--campo);border:2px solid var(--borde);padding:0 18px}
+.campo:focus-within{border-color:var(--marca)}.campo span{font-size:24px;font-weight:650;margin-right:8px;color:var(--suave)}
+input{flex:1;width:100%;min-width:0;height:100%;background:none;border:0;outline:0;color:inherit;font:650 24px Letra,system-ui,sans-serif}input::placeholder{color:var(--tenue);font-weight:500}
+.res{border-radius:24px;padding:26px 24px;background:var(--marca);color:var(--sobre)}.res p{font-size:17px;font-weight:600}
+.res .n{font-size:68px;white-space:nowrap;line-height:1.05;letter-spacing:-.045em;font-weight:800;margin:6px 0 10px}
+.res.vacio{background:var(--campo);color:var(--suave)}.mas{display:grid;gap:22px}[hidden]{display:none!important}
+h2{font-size:20px;letter-spacing:-.02em;font-weight:700;margin-bottom:6px}.mas p{font-size:17px;color:var(--suave)}
+a{display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 22px;border-radius:99px;background:var(--boton);color:var(--sobreboton);font-size:19px;font-weight:700;text-decoration:none;text-align:center}
+a:focus-visible{outline:3px solid var(--texto);outline-offset:3px}.pie{text-align:center;font-size:15px!important;margin-top:10px}
+@media(min-width:760px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px 52px;padding:44px 40px 60px}.marca,.cab{grid-column:1/-1}.res{padding:32px}}
+</style></head><body><main>
+<div class="marca"><img src="logo-agendate-blanco.png" alt="Agendate"></div>
+<header class="cab"><h1>¿Cuánta plata perdés por los turnos vacíos?</h1><p class="ba">Poné tres números de tu negocio y mirá la cuenta. No se guardan ni los ve nadie.</p></header>
+<form onsubmit="return false" autocomplete="off"><label>¿Cuántas personas atienden en tu negocio?<div class="campo"><input inputmode="numeric" maxlength="11" placeholder="Ej.: 4"></div></label><label>¿Cuántos turnos por semana le quedan vacíos a cada una?<div class="campo"><input inputmode="numeric" maxlength="11" placeholder="Ej.: 3"></div></label><label>¿Cuánto cobrás un turno, más o menos?<div class="campo"><span>$</span><input inputmode="numeric" maxlength="11" placeholder="Ej.: 1.200"></div></label></form>
+<div><section class="res vacio" id="res" aria-live="polite"><p id="t">Completá los tres números y acá aparece tu cuenta.</p><div class="n" id="n" hidden></div><p id="d" hidden></p></section>
+<section class="mas" id="mas" hidden style="margin-top:26px"><div><h2>Qué podés hacer desde mañana</h2><p>Antes de que el cliente se vaya, ofrecele el próximo turno con día y hora: «¿Te sirve el jueves 14 a la misma hora?».</p></div>
+<div><p style="margin-bottom:14px">Con Agendate, tus clientes ven los horarios libres y reservan solos, también cuando ya cerraste.</p><a href="https://www.agendate.app/configurar?utm_source=instagram&amp;utm_medium=reel&amp;utm_campaign=regalo-calculadora">Probalo 14 días gratis</a><p class="pie">Sin tarjeta</p></div></section></div>
+</main><script>
+const $=i=>document.getElementById(i),plata=n=>'$\u00a0'+miles(n),miles=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'.');
+const num=e=>{const s=e.value.split(',')[0].replace(/\D/g,'');return s===''?null:+s};
+const cuenta=(a,b,c)=>{if(!a||!c)return{t:'Poné cuántas personas atienden y cuánto cobrás un turno.'};if(!b)return{t:'Los turnos vacíos te cuestan por mes',n:'$\u00a00',d:'Tenés la agenda llena. ¡Muy bien!'};const m=a*b*4,p=m*c;return{t:'Los turnos vacíos te cuestan por mes',n:plata(p),d:'Son '+miles(m)+' turnos en cuatro semanas. Si llenaras la mitad, entrarían '+plata(p/2)+' más por mes.'}};
+const es=[...document.querySelectorAll('input')];
+function hacer(){const v=es.map(num),r=v.some(x=>x===null)?null:cuenta(...v),x=r||{t:'Completá los tres números y acá aparece tu cuenta.'};
+$('t').textContent=x.t;$('n').hidden=$('d').hidden=!x.n;$('n').textContent=x.n||'';$('d').textContent=x.d||'';$('res').classList.toggle('vacio',!x.n);$('mas').hidden=!x.n;entrar()}
+function entrar(){const n=$('n');for(let t=68;t>=20;t-=2){n.style.fontSize=t+'px';if(n.scrollWidth<=n.clientWidth)break}}
+addEventListener('resize',entrar);if(document.fonts)document.fonts.ready.then(entrar);
+es.forEach((e,i)=>{e.addEventListener('input',()=>{const s=num(e);e.value=s===null?'':miles(s);hacer()});e.addEventListener('keydown',k=>{if(k.key==='Enter'){k.preventDefault();(es[i+1]||e).focus();if(!es[i+1])e.blur()}})});hacer();
+</script></body></html>
